@@ -19,6 +19,7 @@ public class AIProviderConfig {
     }
 
     @Bean("openAIGeneralChatClient")
+    @ConditionalOnProperty(prefix = "app.ai", name = "provider", havingValue = "general", matchIfMissing = true)
     ChatClient openAIGeneralChatClient(OpenAiChatModel openAiChatModel) {
         return ChatClient.builder(openAiChatModel).build();
     }
