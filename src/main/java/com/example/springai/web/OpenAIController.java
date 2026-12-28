@@ -43,8 +43,8 @@ public class OpenAIController {
     @PostMapping("/general-chat")
     public String generalChat(@RequestBody String message) {
         ChatOptions chatOptions = ChatOptions.builder()
-                .temperature(2.0)
-                .topP(0.1)
+                .temperature(2.0) //Resultados mais precisos
+                .topP(0.9) // MAior variedade de respostas
                 .build();
         return chatClient.prompt()
                 .options((ChatOptions.Builder<?>) chatOptions.mutate())

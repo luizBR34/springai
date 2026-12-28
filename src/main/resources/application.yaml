@@ -3,7 +3,7 @@ server:
 
 app:
   ai:
-    provider: ollama # or openai
+    provider: ollama # or openai, ollama, google
 
 spring:
   application:
