@@ -57,13 +57,14 @@ public class OpenAIController {
 
 
     @PostMapping("/summarize")
-    public ChatClientResponse /*String*/ summarizedMeetingNotes(@RequestBody String message) {
+    public /*ChatClientResponse*/ String summarizedMeetingNotes(@RequestBody String message) {
         return chatClient.prompt()
-                .system(SYSTEM_PROMPT)
+                //.system(SYSTEM_PROMPT)
+                .system(message)
                 .user(message)
                 .call()
-                //.content();
-                .chatClientResponse();
+                .content();
+                //.chatClientResponse();
     }
 
 
