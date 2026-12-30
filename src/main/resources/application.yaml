@@ -3,7 +3,7 @@ server:
 
 app:
   ai:
-    provider: ollama # or openai, ollama, google
+    provider: openai # or openai, ollama, google
 
 spring:
   application:
@@ -11,7 +11,7 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
-      base-url: http://localhost:12434/engines/llama.cpp
+      #base-url: http://localhost:12434/engines/llama.cpp
       chat:
         options:
             model: ${OPENAI_API_MODEL}
